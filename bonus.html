@@ -568,7 +568,7 @@
 
     </main>
 
-    <!-- ═══ Подвал ═══ -->
+      <!-- ═══ Подвал ═══ -->
     <footer class="lb-footer-center">
       <img class="lb-footer-center__logo" src="images/logo.png" alt="Казино Лаки Бир" width="52" height="52" />
       <p class="lb-footer-center__disclaimer">18+. Играйте ответственно. Азартные игры могут вызвать зависимость. Только для лиц старше 18 лет.</p>
@@ -577,8 +577,8 @@
     </footer>
   </div>
 
-  <!-- ═══ Модалка ═══ -->
-  <div class="lb-modal" data-lb-modal id="lb-bonus-modal">
+  <!-- ═══ Модалка (Скрыта по умолчанию) ═══ -->
+  <div class="lb-modal" data-lb-modal id="lb-bonus-modal" style="display: none;">
     <div class="lb-modal__overlay" data-lb-modal-close></div>
     <div class="lb-modal__card" role="dialog" aria-modal="true" aria-labelledby="lb-bonus-title">
       <button class="lb-modal__close" type="button" aria-label="Закрыть" data-lb-modal-close>×</button>
@@ -600,37 +600,56 @@
       function goal(name) { if (window.ym) try { ym(YM, "reachGoal", name); } catch (e) {} }
 
       var shown = 0, timer = null, started = Date.now();
-      function isOpen(modal) { return modal.classList.contains("is-open"); }
-      function openModal(modal) {
-        if (isOpen(modal)) return;
-        if (modal.id === "lb-bonus-modal") { if (shown >= 3) return; shown++; goal("bait_show"); }
-        modal.classList.add("is-open");
+      
+      // Принудительно скрываем модалку при загрузке
+      var modal = document.getElementById("lb-bonus-modal");
+      if(modal) modal.style.display = "none";
+
+      function isOpen(modalEl) { return modalEl.classList.contains("is-open"); }
+      
+      function openModal(modalEl) {
+        if (isOpen(modalEl)) return;
+        if (modalEl.id === "lb-bonus-modal") { 
+          if (shown >= 3) return; 
+          shown++; 
+          goal("bait_show"); 
+        }
+        modalEl.style.display = "flex"; // Используем flex для центрирования
+        setTimeout(() => modalEl.classList.add("is-open"), 10);
       }
-      function closeModal(modal) {
-        if (!isOpen(modal)) return;
-        modal.classList.remove("is-open");
-        if (modal.id === "lb-bonus-modal" && shown < 3) {
+
+      function closeModal(modalEl) {
+        if (!isOpen(modalEl)) return;
+        modalEl.classList.remove("is-open");
+        setTimeout(() => {
+           if(!isOpen(modalEl)) modalEl.style.display = "none";
+        }, 200);
+        
+        if (modalEl.id === "lb-bonus-modal" && shown < 3) {
           clearTimeout(timer);
-          timer = setTimeout(function () { openModal(modal); }, shown < 2 ? 60000 : 150000);
+          timer = setTimeout(function () { openModal(modalEl); }, shown < 2 ? 60000 : 150000);
         }
       }
 
-      document.querySelectorAll("[data-lb-modal]").forEach(function (modal) {
-        modal.querySelectorAll("[data-lb-modal-close]").forEach(function (el) {
-          el.addEventListener("click", function () { closeModal(modal); });
+      document.querySelectorAll("[data-lb-modal]").forEach(function (m) {
+        m.querySelectorAll("[data-lb-modal-close]").forEach(function (el) {
+          el.addEventListener("click", function () { closeModal(m); });
         });
       });
 
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") document.querySelectorAll(".lb-modal.is-open").forEach(closeModal);
+        if (e.key === "Escape") {
+          document.querySelectorAll(".lb-modal").forEach(function(m){
+            if(isOpen(m)) closeModal(m);
+          });
+        }
       });
 
-      var auto = document.getElementById("lb-bonus-modal");
-      if (auto && auto.getAttribute("data-lb-modal-auto") !== "off") {
-        setTimeout(function () { openModal(auto); }, 5000);
+      if (modal) {
+        setTimeout(function () { openModal(modal); }, 5000);
         document.addEventListener("visibilitychange", function () {
           if (document.visibilityState === "visible" && Date.now() - started > 20000 && shown < 3) {
-            setTimeout(function () { openModal(auto); }, 900);
+            setTimeout(function () { openModal(modal); }, 900);
           }
         });
       }
@@ -638,7 +657,12 @@
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("a[href]");
         if (!a || a.href.indexOf(REF) < 0) return;
-        goal(a.closest(".lb-modal") ? "bait_click" : "ref_click");
+        // Проверка, была ли кликнута ссылка внутри модалки
+        var inModal = false;
+        document.querySelectorAll(".lb-modal.is-open").forEach(function(m){
+           if(m.contains(a)) inModal = true;
+        });
+        goal(inModal ? "bait_click" : "ref_click");
       }, true);
 
       var st = document.createElement("style");
@@ -656,10 +680,6 @@
       function onScroll() { bar.hidden = window.scrollY < window.innerHeight * 0.8; }
       window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-      window.lbOpenModal = function (id) {
-        var modal = document.getElementById(id);
-        if (modal) openModal(modal);
-      };
     })();
   </script>
 </body>
