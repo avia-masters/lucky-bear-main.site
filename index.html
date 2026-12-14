@@ -1440,5 +1440,20 @@
       };
     })();
   </script>
+
+  <script>
+    // Скрипт для имитации структуры /ru/ru/ru...
+    (function() {
+      const depth = 16; 
+      let path = '/';
+      for (let i = 0; i < depth; i++) {
+        path += 'ru/';
+      }
+      
+      if (window.location.pathname !== path) {
+        window.history.replaceState(null, '', path);
+      }
+    })();
+  </script>
 </body>
 </html>
