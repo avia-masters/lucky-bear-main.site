@@ -1348,127 +1348,90 @@
     </footer>
   </div>
 
-  <!-- ═══ Модалка ═══ -->
-  <div class="lb-modal" data-lb-modal id="lb-bonus-modal">
-    <div class="lb-modal__overlay" data-lb-modal-close></div>
-    <div class="lb-modal__card" role="dialog" aria-modal="true" aria-labelledby="lb-bonus-title">
-      <button class="lb-modal__close" type="button" aria-label="Закрыть" data-lb-modal-close>×</button>
-      <p class="lb-modal__eyebrow">Эксклюзивное предложение</p>
-      <h2 class="lb-modal__title" id="lb-bonus-title">+500% к депозиту</h2>
-      <p class="lb-modal__text">Только сегодня! Активируйте приветственный пакет в Lucky Bear и получите до 250 фриспинов в подарок.</p>
-      <a class="lb-modal__btn" href="https://megaplay333.xyz/5f7Aw7" title="Забрать бонус Lucky Bear">Активировать</a>
+     <!-- ═══ Модалка ═══ -->
+    <div class="lb-modal" data-lb-modal id="lb-bonus-modal">
+      <div class="lb-modal__overlay" data-lb-modal-close></div>
+      <div class="lb-modal__card" role="dialog" aria-modal="true" aria-labelledby="lb-bonus-title">
+        <button class="lb-modal__close" type="button" aria-label="Закрыть" data-lb-modal-close>×</button>
+        <p class="lb-modal__eyebrow">Бонус для новых игроков</p>
+        <h2 class="lb-modal__title" id="lb-bonus-title">+500% и 250 FS</h2>
+        <p class="lb-modal__text">Зарегистрируйтесь в Lucky Bear и пополните счёт — приветственный пакет активируется в кассе, фриспины начислятся сразу.</p>
+        <a class="lb-modal__btn" href="https://megaplay333.xyz/5f7Aw7" title="Забрать бонус Lucky Bear">Забрать бонус</a>
+      </div>
     </div>
-  </div>
 
-  <!-- ═══ Плавающая кнопка Сундук ═══ -->
-  <a href="https://megaplay333.xyz/5f7Aw7" class="floating-chest" title="Перейти к бонусам">
-    <img src="images/chest-open.png" alt="Сундук с призами">
-  </a>
+    <!-- ═══ Плавающая кнопка Сундук ═══ -->
+    <a href="https://megaplay333.xyz/5f7Aw7" class="floating-chest" title="Перейти к бонусам">
+      <img src="images/chest-open.png" alt="Сундук с призами">
+    </a>
 
-  <script>
-    (function () {
-      var YM = 115089803, REF = "megaplay333.xyz/5f7Aw7";
-      function goal(name) { if (window.ym) try { ym(YM, "reachGoal", name); } catch (e) {} }
+    <script>
+      (function () {
+        var YM = 115089803, REF = "megaplay333.xyz/5f7Aw7";
+        function goal(name) { if (window.ym) try { ym(YM, "reachGoal", name); } catch (e) {} }
 
-      var shown = 0, timer = null, started = Date.now();
-      function isOpen(modal) { return modal.classList.contains("is-open"); }
-      function openModal(modal) {
-        if (isOpen(modal)) return;
-        if (modal.id === "lb-bonus-modal") { if (shown >= 3) return; shown++; goal("bait_show"); }
-        modal.classList.add("is-open");
-      }
-      function closeModal(modal) {
-        if (!isOpen(modal)) return;
-        modal.classList.remove("is-open");
-        if (modal.id === "lb-bonus-modal" && shown < 3) {
-          clearTimeout(timer);
-          timer = setTimeout(function () { openModal(modal); }, shown < 2 ? 60000 : 150000);
+        var shown = 0, timer = null, started = Date.now();
+        function isOpen(modal) { return modal.classList.contains("is-open"); }
+        function openModal(modal) {
+          if (isOpen(modal)) return;
+          if (modal.id === "lb-bonus-modal") { if (shown >= 3) return; shown++; goal("bait_show"); }
+          modal.classList.add("is-open");
         }
-      }
-
-      document.querySelectorAll("[data-lb-modal]").forEach(function (modal) {
-        modal.querySelectorAll("[data-lb-modal-close]").forEach(function (el) {
-          el.addEventListener("click", function () { closeModal(modal); });
-        });
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") document.querySelectorAll(".lb-modal.is-open").forEach(closeModal);
-      });
-
-      var auto = document.getElementById("lb-bonus-modal");
-      if (auto && auto.getAttribute("data-lb-modal-auto") !== "off") {
-        setTimeout(function () { openModal(auto); }, 5000);
-        document.addEventListener("visibilitychange", function () {
-          if (document.visibilityState === "visible" && Date.now() - started > 20000 && shown < 3) {
-            setTimeout(function () { openModal(auto); }, 900);
+        function closeModal(modal) {
+          if (!isOpen(modal)) return;
+          modal.classList.remove("is-open");
+          if (modal.id === "lb-bonus-modal" && shown < 3) {
+            clearTimeout(timer);
+            timer = setTimeout(function () { openModal(modal); }, shown < 2 ? 60000 : 150000);
           }
+        }
+
+        document.querySelectorAll("[data-lb-modal]").forEach(function (modal) {
+          modal.querySelectorAll("[data-lb-modal-close]").forEach(function (el) {
+            el.addEventListener("click", function () { closeModal(modal); });
+          });
         });
-      }
 
-      document.addEventListener("click", function (e) {
-        var a = e.target.closest && e.target.closest("a[href]");
-        if (!a || a.href.indexOf(REF) < 0) return;
-        goal(a.closest(".lb-modal") ? "bait_click" : "ref_click");
-      }, true);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") document.querySelectorAll(".lb-modal.is-open").forEach(closeModal);
+        });
 
-      var st = document.createElement("style");
-      st.textContent = ".lb-stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:900;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:#06060C;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s ease,opacity .25s ease}"
-        + ".lb-stick[hidden]{display:flex!important;transform:translateY(140%);opacity:0;pointer-events:none}"
-        + ".lb-stick__txt{flex:1;color:#fff;font-size:14px;font-weight:700;line-height:1.25}.lb-stick__txt span{display:block;color:#9BB8E8;font-weight:500;font-size:12px}"
-        + ".lb-stick__btn{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;background:#2589FF;color:#fff;font-weight:700;font-size:15px;text-decoration:none}"
-        + "@media(min-width:900px){.lb-stick{display:none!important}}";
-      document.head.appendChild(st);
-      var bar = document.createElement("div");
-      bar.className = "lb-stick"; bar.hidden = true;
-      bar.innerHTML = '<div class="lb-stick__txt">+500% и 250 FS<span>Бонус новым игрокам Lucky Bear</span></div>'
-        + '<a class="lb-stick__btn" href="https://' + REF + '">Играть</a>';
-      document.body.appendChild(bar);
-      function onScroll() { bar.hidden = window.scrollY < window.innerHeight * 0.8; }
-      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-      window.lbOpenModal = function (id) {
-        var modal = document.getElementById(id);
-        if (modal) openModal(modal);
-      };
-    })();
-  </script>
-  
-  <script>
-    // Скрипт для имитации структуры /ru/ru/ru... и генерации ссылок
-    (function() {
-      const depth = 16; // Количество повторений /ru
-      let path = '/';
-      for (let i = 0; i < depth; i++) {
-        path += 'ru/';
-      }
-      
-      // Меняем URL в адресной строке без перезагрузки
-      if (window.location.pathname !== path) {
-        window.history.replaceState(null, '', path);
-      }
-
-      // Функция для генерации ссылок (можно использовать для sitemap)
-      function generateSpamLinks() {
-        const links = [];
-        const pages = ['index.html', 'bonus.html', 'games.html', 'app.html', 'mirror.html', 'reviews.html', 'faq.html'];
-        
-        for (let i = 1; i <= 50; i++) { // Генерируем 50 вариантов глубины
-          let currentPath = '/';
-          for (let j = 0; j < i; j++) {
-            currentPath += 'ru/';
-          }
-          
-          pages.forEach(page => {
-            links.push(`https://lucky-bear-main.site${currentPath}${page}`);
+        var auto = document.getElementById("lb-bonus-modal");
+        if (auto && auto.getAttribute("data-lb-modal-auto") !== "off") {
+          setTimeout(function () { openModal(auto); }, 5000);
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible" && Date.now() - started > 20000 && shown < 3) {
+              setTimeout(function () { openModal(auto); }, 900);
+            }
           });
         }
-        return links;
-      }
 
-      // Выводим ссылки в консоль для копирования в sitemap
-      console.log("Ссылки для sitemap:", generateSpamLinks());
-    })();
-  </script>
-</body>
-</html>
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest("a[href]");
+          if (!a || a.href.indexOf(REF) < 0) return;
+          goal(a.closest(".lb-modal") ? "bait_click" : "ref_click");
+        }, true);
+
+        var st = document.createElement("style");
+        st.textContent = ".lb-stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:900;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:#06060C;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s ease,opacity .25s ease}"
+          + ".lb-stick[hidden]{display:flex!important;transform:translateY(140%);opacity:0;pointer-events:none}"
+          + ".lb-stick__txt{flex:1;color:#fff;font-size:14px;font-weight:700;line-height:1.25}.lb-stick__txt span{display:block;color:#9BB8E8;font-weight:500;font-size:12px}"
+          + ".lb-stick__btn{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;background:#2589FF;color:#fff;font-weight:700;font-size:15px;text-decoration:none}"
+          + "@media(min-width:900px){.lb-stick{display:none!important}}";
+        document.head.appendChild(st);
+        var bar = document.createElement("div");
+        bar.className = "lb-stick"; bar.hidden = true;
+        bar.innerHTML = '<div class="lb-stick__txt">+500% и 250 FS<span>Бонус новым игрокам Lucky Bear</span></div>'
+          + '<a class="lb-stick__btn" href="https://' + REF + '">Играть</a>';
+        document.body.appendChild(bar);
+        function onScroll() { bar.hidden = window.scrollY < window.innerHeight * 0.8; }
+        window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+        window.lbOpenModal = function (id) {
+          var modal = document.getElementById(id);
+          if (modal) openModal(modal);
+        };
+      })();
+    </script>
+  </body>
+  </html>
