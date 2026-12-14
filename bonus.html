@@ -122,28 +122,181 @@
     }
     .bonus-card__btn:hover { background: var(--lb-c-2A7AD9); }
 
-    /* Comparison Table Block */
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 30px 0;
-      background: #fff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(9, 9, 28, 0.05);
+    /* Bonus Timeline */
+    .lb-bonus-light {
+      width: 100%; max-width: 980px; margin: 0 auto; padding: 0 var(--lb-gutter); box-sizing: border-box; text-align: center;
     }
-    .comparison-table th, .comparison-table td {
-      padding: 16px;
-      text-align: left;
-      border-bottom: 1px solid rgba(37, 71, 92, 0.1);
+    .lb-bonus-light__title {
+      margin: 0 0 28px; font-family: var(--lb-font-display); font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1;
     }
-    .comparison-table th {
-      background: #EEF4FA;
-      color: var(--lb-c-2589FF);
-      font-weight: 700;
+    .lb-bonus-light__title-dark { color: var(--lb-c-111117); }
+    .lb-bonus-light__title-blue { color: var(--lb-c-2A7AD9); }
+    .lb-bonus-light__lead {
+      margin: 0 auto 24px; max-width: 640px; font-family: var(--lb-font-body);
+      font-size: 16px; line-height: 1.55; color: var(--lb-c-25475C);
+    }
+    .lb-bonus-light__card {
+      border-radius: 32px; padding: 36px 36px 32px; background: #FFFFFF;
+      border: 1px solid rgba(42, 122, 217, 0.14); text-align: center; box-shadow: 0 18px 42px rgba(9, 9, 28, 0.10);
+    }
+    .lb-bonus-light__card-title {
+      margin: 0 0 8px; font-family: var(--lb-font-display); font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 700; text-transform: uppercase; color: var(--lb-c-2A7AD9); line-height: 1.1;
+    }
+    .lb-bonus-light__card-sub {
+      margin: 0 auto 28px; max-width: 560px; font-family: var(--lb-font-body);
+      font-size: 16px; color: var(--lb-c-25475C);
+    }
+    .lb-bonus-light__steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; margin: 0 0 28px;
+    }
+    .lb-bonus-light__steps::before {
+      content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 50%; height: 2px; margin-top: -1px;
+      background: linear-gradient(90deg, var(--lb-c-2A7AD9) 0 30%, #C9D6E4 30% 100%); z-index: 0;
+    }
+    .lb-bonus-light__step {
+      position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; min-height: 176px; padding: 18px 10px 16px; border-radius: 20px;
+      background: #EEF4FA; border: 1px solid rgba(42, 122, 217, 0.12); text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-bonus-light__step:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(42, 122, 217, 0.14); }
+    .lb-bonus-light__step-top {
+      margin: 0; font-family: var(--lb-font-body); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--lb-c-25475C);
+    }
+    .lb-bonus-light__step-bottom {
+      margin: 0; font-family: var(--lb-font-body); font-size: 15px; font-weight: 700;
+      line-height: 1.3; color: var(--lb-c-111117); white-space: nowrap;
+    }
+    .lb-bonus-light__step-icon {
+      width: 64px; height: 64px; object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(26%) sepia(28%) saturate(900%) hue-rotate(176deg) brightness(0.9);
+    }
+    .lb-bonus-light__step--active {
+      background: var(--lb-c-2A7AD9); border-color: var(--lb-c-2A7AD9); box-shadow: 0 14px 30px rgba(42, 122, 217, 0.30);
+    }
+    .lb-bonus-light__step--active .lb-bonus-light__step-icon { filter: brightness(0) invert(1); }
+    .lb-bonus-light__step--active .lb-bonus-light__step-top { color: rgba(255, 255, 255, 0.85); }
+    .lb-bonus-light__step--active .lb-bonus-light__step-bottom { color: var(--lb-c-FFFFFF); }
+    .lb-bonus-light__step-fs {
+      display: inline-block; margin-top: 2px; padding: 2px 9px; border-radius: 999px;
+      background: rgba(42, 122, 217, 0.12); color: var(--lb-c-2A7AD9);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .lb-bonus-light__step--active .lb-bonus-light__step-fs { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .lb-bonus-light__btn-wrap { display: flex; justify-content: center; }
+    .lb-bonus-light__btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 36px;
+      border-radius: 999px; background: var(--lb-c-2A7AD9); color: var(--lb-c-FFFFFF);
+      font-family: var(--lb-font-body); font-size: 15px; font-weight: 700; text-transform: uppercase;
+      text-decoration: none; letter-spacing: 0.03em; box-shadow: 0 10px 24px rgba(37, 137, 255, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-bonus-light__btn:hover { transform: translateY(-1px); background: #1d6fd4; box-shadow: 0 14px 30px rgba(37, 137, 255, 0.36); }
+    .lb-bonus-light__hint { margin: 14px 0 0; font-size: 13px; color: var(--lb-c-25475C); }
+    @media (max-width: 720px) {
+      .lb-bonus-light__card { padding: 24px 16px 22px; border-radius: 24px; }
+      .lb-bonus-light__steps { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .lb-bonus-light__steps::before { display: none; }
+      .lb-bonus-light__step { min-height: 150px; }
+      .lb-bonus-light__step-bottom { white-space: normal; }
     }
 
-    /* Mistakes Block */
+    /* Strategy & Calendar Blocks */
+    .strategy-box {
+      background: #fff; border-left: 5px solid var(--lb-c-2589FF); padding: 24px;
+      border-radius: 12px; margin: 30px 0; box-shadow: 0 4px 12px rgba(9, 9, 28, 0.05);
+    }
+    .calendar-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin: 30px 0;
+    }
+    .calendar-item {
+      background: #EEF4FA; padding: 16px; border-radius: 12px; text-align: center;
+      border: 1px solid rgba(42, 122, 217, 0.1);
+    }
+    .calendar-day { font-weight: 700; color: var(--lb-c-2589FF); margin-bottom: 8px; display: block; }
+
+    /* VIP Levels */
+    .vip-levels {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px; margin: 30px 0;
+    }
+    .vip-card {
+      background: #fff; border: 1px solid rgba(37, 71, 92, 0.12); border-radius: 16px;
+      padding: 20px; text-align: center; transition: transform 0.2s;
+    }
+    .vip-card:hover { transform: translateY(-5px); border-color: var(--lb-c-2589FF); }
+    .vip-name { font-weight: 700; font-size: 18px; margin-bottom: 10px; color: var(--lb-c-111117); }
+    .vip-perk { font-size: 14px; color: var(--lb-c-25475C); margin-bottom: 4px; }
+
+    /* Comparison Block */
+    .comparison-block {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 30px 0;
+    }
+    @media (max-width: 700px) { .comparison-block { grid-template-columns: 1fr; } }
+    .comp-card {
+      background: #f8faff; padding: 24px; border-radius: 16px; border: 1px solid rgba(37, 71, 92, 0.08);
+    }
+    .comp-title { font-weight: 700; color: var(--lb-c-2589FF); margin-bottom: 12px; font-size: 18px; }
+
+    /* Transparency Block */
+    .transparency-box {
+      background: linear-gradient(135deg, #EEF4FA 0%, #FFFFFF 100%);
+      border: 1px solid rgba(42, 122, 217, 0.1); border-radius: 24px; padding: 32px;
+      margin: 40px 0; box-shadow: 0 10px 30px rgba(9, 9, 28, 0.05);
+    }
+    .transparency-list { list-style: none; padding: 0; margin: 20px 0 0 0; }
+    .transparency-list li {
+      margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+      font-size: 15px; color: var(--lb-c-25475C);
+    }
+    .transparency-list li::before { content: "✓"; color: var(--lb-c-2589FF); font-weight: bold; font-size: 18px; }
+
+    /* New Block: Calculator */
+    .calc-container {
+      background: #fff;
+      border: 1px solid rgba(37, 71, 92, 0.12);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(9, 9, 28, 0.05);
+      margin: 40px 0;
+      text-align: center;
+    }
+    .calc-input-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .calc-range {
+      flex: 1;
+      min-width: 200px;
+      height: 8px;
+      background: #EEF4FA;
+      border-radius: 4px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .calc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--lb-c-2589FF);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .calc-result {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--lb-c-2589FF);
+    }
+
+    /* New Block: Mistakes */
     .mistakes-box {
       background: #fff;
       border-left: 5px solid #ef4444;
@@ -155,18 +308,6 @@
     .mistakes-box h3 { color: #ef4444; margin-bottom: 16px; font-family: var(--lb-font-display); }
     .mistakes-box ul { padding-left: 20px; color: var(--lb-c-25475C); }
     .mistakes-box li { margin-bottom: 8px; }
-
-    /* Security Block */
-    .security-block {
-      background: linear-gradient(135deg, #EEF4FA 0%, #FFFFFF 100%);
-      border: 1px solid rgba(42, 122, 217, 0.1);
-      border-radius: 24px;
-      padding: 32px;
-      margin: 40px 0;
-      text-align: center;
-    }
-    .security-block h2 { color: var(--lb-c-111117); margin-bottom: 16px; font-family: var(--lb-font-display); }
-    .security-block p { max-width: 600px; margin: 0 auto; color: var(--lb-c-25475C); line-height: 1.6; }
 
     /* SEO Text Block */
     .lb-seo-text {
@@ -184,6 +325,13 @@
     .lb-seo-text ul { margin-bottom: 16px; padding-left: 20px; color: var(--lb-c-25475C); }
     .lb-seo-text li { margin-bottom: 8px; font-size: 15px; }
     .lb-seo-text strong { color: var(--lb-c-111117); }
+    .lb-seo-text table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    .lb-seo-text th, .lb-seo-text td { border: 1px solid rgba(37, 71, 92, 0.12); padding: 12px; text-align: left; }
+    .lb-seo-text th { background: #EEF4FA; color: var(--lb-c-2589FF); font-weight: 700; }
+    .lb-seo-text blockquote {
+      border-left: 4px solid var(--lb-c-2589FF); background: rgba(37, 137, 255, 0.05);
+      padding: 16px 20px; margin: 20px 0; font-style: italic; color: var(--lb-c-25475C);
+    }
 
     /* Floating Chest Button */
     .floating-chest {
@@ -255,41 +403,184 @@
               <a href="https://megaplay333.xyz/5f7Aw7" class="bonus-card__btn">Стать VIP</a>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- New Block 1: Comparison Table -->
-          <h2 style="text-align: center; margin-bottom: 24px; font-family: var(--lb-font-display); color: var(--lb-c-111117);">Сравнение типов бонусов</h2>
-          <table class="comparison-table">
-            <thead>
-              <tr>
-                <th>Тип бонуса</th>
-                <th>Для кого</th>
-                <th>Вейджер</th>
-                <th>Макс. выплата</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Приветственный</td>
-                <td>Новички</td>
-                <td>x35</td>
-                <td>Нет лимита</td>
-              </tr>
-              <tr>
-                <td>Кэшбэк</td>
-                <td>Все игроки</td>
-                <td>x1 (без отыгрыша)</td>
-                <td>Нет лимита</td>
-              </tr>
-              <tr>
-                <td>Бездепозитный</td>
-                <td>Тестировщики</td>
-                <td>x50</td>
-                <td>До 5000 ₽</td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- ═══ Timeline Бонусов ═══ -->
+      <section class="section" style="padding-top: 0;">
+        <div class="lb-bonus-light">
+          <h2 class="lb-bonus-light__title">
+            <span class="lb-bonus-light__title-dark">Структура </span><span class="lb-bonus-light__title-blue">Приветственного Бонуса</span>
+          </h2>
+          <p class="lb-bonus-light__lead">Поэтапное увеличение банкролла позволяет тестировать разные стратегии.</p>
+          <div class="lb-bonus-light__card">
+            <h3 class="lb-bonus-light__card-title">До 500% + 250 FS</h3>
+            <p class="lb-bonus-light__card-sub">Автоматическая активация при пополнении личного кабинета.</p>
+            <div class="lb-bonus-light__steps">
+              <div class="lb-bonus-light__step lb-bonus-light__step--active">
+                <p class="lb-bonus-light__step-top">1 депозит</p>
+                <img width="130" height="130" class="lb-bonus-light__step-icon" src="images/chest-open.png" alt="Бонус получен" />
+                <p class="lb-bonus-light__step-bottom">до 500%</p>
+                <span class="lb-bonus-light__step-fs">стартовый</span>
+              </div>
+              <div class="lb-bonus-light__step">
+                <p class="lb-bonus-light__step-top">2 депозит</p>
+                <img width="130" height="130" class="lb-bonus-light__step-icon" src="images/chest-closed.png" alt="Сундук бонуса" />
+                <p class="lb-bonus-light__step-bottom">до 150%</p>
+                <span class="lb-bonus-light__step-fs">к пополнению</span>
+              </div>
+              <div class="lb-bonus-light__step">
+                <p class="lb-bonus-light__step-top">3 депозит</p>
+                <img width="130" height="130" class="lb-bonus-light__step-icon" src="images/chest-closed.png" alt="Сундук бонуса" />
+                <p class="lb-bonus-light__step-bottom">до 100%</p>
+                <span class="lb-bonus-light__step-fs">+ 50 FS</span>
+              </div>
+              <div class="lb-bonus-light__step">
+                <p class="lb-bonus-light__step-top">4 депозит</p>
+                <img width="130" height="130" class="lb-bonus-light__step-icon" src="images/chest-closed.png" alt="Сундук бонуса" />
+                <p class="lb-bonus-light__step-bottom">до 50%</p>
+                <span class="lb-bonus-light__step-fs">+ 200 FS</span>
+              </div>
+            </div>
+            <div class="lb-bonus-light__btn-wrap">
+              <a class="lb-bonus-light__btn" href="https://megaplay333.xyz/5f7Aw7" title="Забрать бонус">Пополнить Счет</a>
+            </div>
+            <p class="lb-bonus-light__hint">Минимальная сумма для активации каждого этапа — 500 рублей.</p>
+          </div>
+        </div>
+      </section>
 
-          <!-- New Block 2: Mistakes -->
+      <!-- ═══ Калькулятор Бонуса (New Block 1) ═══ -->
+      <section class="section" style="padding-top: 0;">
+        <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 var(--lb-gutter);">
+          <div class="calc-container">
+            <h3 style="text-align: center; margin-bottom: 20px; font-family: var(--lb-font-display); color: var(--lb-c-111117);">🧮 Калькулятор твоего выигрыша</h3>
+            <div class="calc-input-group">
+              <span style="min-width: 100px; font-weight: 600;">Депозит:</span>
+              <input type="range" min="500" max="50000" value="5000" class="calc-range" id="depositRange">
+              <span id="depositValue" style="min-width: 80px; font-weight: bold;">5000 ₽</span>
+            </div>
+            <div class="calc-result">
+              Итого с бонусом 500%: <span id="totalBonus">30000 ₽</span>
+            </div>
+            <p style="text-align: center; font-size: 12px; color: var(--lb-c-5A7EA8); margin-top: 10px;">*Расчет приблизительный. Точные условия см. в правилах.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Стратегия отыгрыша ═══ -->
+      <section class="section" style="padding-top: 0;">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 var(--lb-gutter);">
+          <div class="strategy-box">
+            <h3 style="color: var(--lb-c-2589FF); margin-bottom: 16px;">🧠 Как правильно отыграть бонус?</h3>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              <li style="margin-bottom: 12px; display: flex; gap: 10px;">
+                <span style="color: var(--lb-c-2589FF); font-weight: bold;">1.</span>
+                <div><strong>Выбирайте слоты с высоким RTP:</strong> Игры вроде Gates of Olympus помогают выполнять условия стабильнее.</div>
+              </li>
+              <li style="margin-bottom: 12px; display: flex; gap: 10px;">
+                <span style="color: var(--lb-c-2589FF); font-weight: bold;">2.</span>
+                <div><strong>Следите за лимитом ставки:</strong> Не превышайте максимальную ставку (обычно 50-100₽), иначе прогресс обнулится.</div>
+              </li>
+              <li style="display: flex; gap: 10px;">
+                <span style="color: var(--lb-c-2589FF); font-weight: bold;">3.</span>
+                <div><strong>Избегайте запрещенных игр:</strong> Live-казино и настольные игры часто имеют нулевой вклад в отыгрыш.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Календарь Акций ═══ -->
+      <section class="section" style="padding-top: 0; background: rgba(238, 244, 250, 0.3);">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 var(--lb-gutter);">
+          <h2 style="text-align: center; margin-bottom: 24px; color: var(--lb-c-111117);">📅 Календарь акций</h2>
+          <div class="calendar-grid">
+            <div class="calendar-item">
+              <span class="calendar-day">Понедельник</span>
+              <p style="font-size: 14px; margin: 0;">Начисление кэшбэка за прошлую неделю.</p>
+            </div>
+            <div class="calendar-item">
+              <span class="calendar-day">Среда</span>
+              <p style="font-size: 14px; margin: 0;">"Бешеная среда" — удвоенные фриспины при депозите.</p>
+            </div>
+            <div class="calendar-item">
+              <span class="calendar-day">Пятница</span>
+              <p style="font-size: 14px; margin: 0;">Старт крупных турниров с призовыми фондами.</p>
+            </div>
+            <div class="calendar-item">
+              <span class="calendar-day">Выходные</span>
+              <p style="font-size: 14px; margin: 0;">Релоад-бонусы (дополнительные % к пополнению).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ VIP Уровни ═══ -->
+      <section class="section" style="padding-top: 0;">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 var(--lb-gutter);">
+          <h2 style="text-align: center; margin-bottom: 24px; color: var(--lb-c-111117);">🏆 Программа лояльности</h2>
+          <div class="vip-levels">
+            <div class="vip-card">
+              <div class="vip-name">🥉 Bronze</div>
+              <div class="vip-perk">Кэшбэк 5%</div>
+              <div class="vip-perk">Поддержка 24/7</div>
+            </div>
+            <div class="vip-card">
+              <div class="vip-name">🥈 Silver</div>
+              <div class="vip-perk">Кэшбэк 10%</div>
+              <div class="vip-perk">Персональные промокоды</div>
+            </div>
+            <div class="vip-card">
+              <div class="vip-name">🥇 Gold</div>
+              <div class="vip-perk">Кэшбэк 15%</div>
+              <div class="vip-perk">Личный менеджер</div>
+            </div>
+            <div class="vip-card" style="border-color: var(--lb-c-2589FF); background: #f0f8ff;">
+              <div class="vip-name" style="color: var(--lb-c-2589FF);">💎 Platinum</div>
+              <div class="vip-perk">Кэшбэк до 25%</div>
+              <div class="vip-perk">Закрытые турниры</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Сравнение Бонусов ═══ -->
+      <section class="section" style="padding-top: 0; background: rgba(238, 244, 250, 0.3);">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 var(--lb-gutter);">
+          <h2 style="text-align: center; margin-bottom: 24px; color: var(--lb-c-111117);">⚖️ Что выбрать новичку?</h2>
+          <div class="comparison-block">
+            <div class="comp-card">
+              <div class="comp-title">💰 Бонус на депозит</div>
+              <p style="font-size: 14px; line-height: 1.5;">Дает больше средств для игры, но требует вложений. Идеален для тех, кто готов играть серьезно.</p>
+            </div>
+            <div class="comp-card">
+              <div class="comp-title">🎁 Бездепозитный (FS)</div>
+              <p style="font-size: 14px; line-height: 1.5;">Позволяет попробовать казино бесплатно. Обычно имеет более высокий вейджер, но идеален для теста.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Прозрачность и Честность ═══ -->
+      <section class="section" style="padding-top: 0;">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 var(--lb-gutter);">
+          <div class="transparency-box">
+            <h2 style="text-align: center; color: var(--lb-c-111117); margin-bottom: 16px;">🛡️ Прозрачность и Честность</h2>
+            <p style="text-align: center; color: var(--lb-c-25475C); max-width: 600px; margin: 0 auto 24px;">Мы ценим вашу игру и постоянно улучшаем условия. В отличие от многих площадок, мы открыто пересматриваем свои правила в пользу игроков.</p>
+            <ul class="transparency-list">
+              <li><strong>2026 год:</strong> Снизили вейджер с x45 до x35 для всех новых игроков.</li>
+              <li><strong>Скорость:</strong> Увеличили лимиты на мгновенный вывод для верифицированных аккаунтов.</li>
+              <li><strong>Поддержка:</strong> Теперь операторы отвечают в чате в среднем за 90 секунд.</li>
+              <li><strong>Безопасность:</strong> Внедрена двухфакторная аутентификация для защиты ваших средств.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Частые ошибки (New Block 2) ═══ -->
+      <section class="section" style="padding-top: 0;">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 var(--lb-gutter);">
           <div class="mistakes-box">
             <h3>⚠️ Частые ошибки новичков при отыгрыше</h3>
             <ul>
@@ -299,24 +590,68 @@
               <li>Попытались вывести деньги до выполнения условий вейджера.</li>
             </ul>
           </div>
+        </div>
+      </section>
 
-          <!-- New Block 3: Security -->
-          <div class="security-block">
-            <h2>🛡️ Безопасность транзакций</h2>
-            <p>Все финансовые операции в <strong>Lucky Bear Games</strong> защищены протоколом SSL. Мы не храним данные ваших карт и используем только проверенные платежные шлюзы для мгновенных выплат.</p>
-          </div>
+      <!-- ═══ SEO Текст (ОГРОМНЫЙ) ═══ -->
+      <section class="section" style="background: rgba(238, 244, 250, 0.5);">
+        <div class="lb-seo-text">
+          <h2>Бонусная политика Lucky Bear Casino: полный разбор</h2>
+          <p>Бонусы в <strong>Lucky Bear Casino</strong> — это не просто маркетинговый ход, а реальный инструмент для увеличения игрового капитала. В этом разделе мы подробно разберем, как правильно использовать приветственные пакеты, промокоды и программы лояльности, чтобы максимизировать свои шансы на успех в <strong>Казино Лаки Бир</strong>.</p>
+          
+          <h3>Как работает Приветственный Бонус?</h3>
+          <p>Новички получают возможность увеличить свой первый депозит вплоть до 500%. Однако важно понимать механику начисления: бонусные средства не выводятся сразу, их необходимо отыграть, совершая ставки в играх с определенным весом (RTP).</p>
+          <ul>
+            <li><strong>Вейджер (Wager):</strong> Стандартный коэффициент отыгрыша в <strong>Lucky Bear Games</strong> составляет x35-x40.</li>
+            <li><strong>Срок действия:</strong> У вас есть 7 дней на выполнение условий, иначе бонус сгорит.</li>
+            <li><strong>Максимальная ставка:</strong> При игре на бонусные средства нельзя ставить более 500 рублей за спин.</li>
+          </ul>
 
-          <!-- SEO Text -->
-          <div class="lb-seo-text">
-            <h2>Бонусная политика Lucky Bear Casino</h2>
-            <p>Бонусы в <strong>Lucky Bear Casino</strong> — это реальный инструмент для увеличения игрового капитала. В этом разделе мы разберем, как правильно использовать приветственные пакеты и промокоды.</p>
-            <h3>Как работает Приветственный Бонус?</h3>
-            <p>Новички получают возможность увеличить свой первый депозит вплоть до 500%. Бонусные средства необходимо отыграть с коэффициентом x35.</p>
-            <ul>
-              <li><strong>Вейджер:</strong> x35-x40.</li>
-              <li><strong>Срок действия:</strong> 7 дней.</li>
-              <li><strong>Максимальная ставка:</strong> 500 рублей.</li>
-            </ul>
+          <h3>Промокоды и Купоны</h3>
+          <p>Регулярно следите за обновлениями на этой странице. Мы публикуем актуальные промокоды, которые дают дополнительные фриспины или процент к депозиту. Вводите их в специальном поле кассы перед пополнением.</p>
+
+          <h3>VIP-программа и Кэшбэк</h3>
+          <p>Для постоянных игроков в <strong>Lucky Bear Casino</strong> предусмотрена система уровней. Чем выше ваш статус, тем больше привилегий вы получаете: от увеличенного кэшбэка до персональных подарков на день рождения. Кэшбэк начисляется автоматически каждое утро понедельника на основной баланс без необходимости отыгрыша.</p>
+
+          <h3>Таблица сравнения бонусов</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Тип бонуса</th>
+                <th>Размер</th>
+                <th>Условия</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Приветственный</td>
+                <td>До 500%</td>
+                <td>На первые 4 депозита</td>
+              </tr>
+              <tr>
+                <td>Кэшбэк</td>
+                <td>До 15%</td>
+                <td>Еженедельно, без вейджера</td>
+              </tr>
+              <tr>
+                <td>День Рождения</td>
+                <td>Индивидуально</td>
+                <td>Для VIP игроков</td>
+              </tr>
+              <tr>
+                <td>Фриспины</td>
+                <td>До 250 FS</td>
+                <td>В популярных слотах</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <blockquote>
+            <strong>Совет эксперта:</strong> Всегда активируйте бонус в личном кабинете перед внесением депозита. Если вы забудете это сделать, поддержка может не начислить вам приветственный пакет задним числом.
+          </blockquote>
+
+          <div style="margin-top: 30px; text-align: center;">
+            <a href="https://megaplay333.xyz/5f7Aw7" style="display: inline-block; background: var(--lb-c-2589FF); color: #fff; padding: 12px 32px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; box-shadow: 0 8px 22px rgba(37, 137, 255, 0.30);">Проверить Актуальные Акции</a>
           </div>
         </div>
       </section>
@@ -341,41 +676,66 @@
     (function () {
       var YM = 115089803, REF = "megaplay333.xyz/5f7Aw7";
       function goal(name) { if (window.ym) try { ym(YM, "reachGoal", name); } catch (e) {} }
+
       var shown = 0, timer = null, started = Date.now();
-      function isOpen(m) { return m.classList.contains("is-open"); }
-      function openModal(m) {
-        if (isOpen(m)) return;
-        if (m.id === "lb-bonus-modal") { if (shown >= 3) return; shown++; goal("bait_show"); }
-        m.style.display = "flex";
-        setTimeout(() => m.classList.add("is-open"), 10);
+      function isOpen(modal) { return modal.classList.contains("is-open"); }
+      function openModal(modal) {
+        if (isOpen(modal)) return;
+        if (modal.id === "lb-bonus-modal") { if (shown >= 3) return; shown++; goal("bait_show"); }
+        modal.style.display = "flex";
+        setTimeout(() => modal.classList.add("is-open"), 10);
       }
-      function closeModal(m) {
-        if (!isOpen(m)) return;
-        m.classList.remove("is-open");
-        setTimeout(() => { if (!isOpen(m)) m.style.display = "none"; }, 200);
-        if (m.id === "lb-bonus-modal" && shown < 3) {
+      function closeModal(modal) {
+        if (!isOpen(modal)) return;
+        modal.classList.remove("is-open");
+        setTimeout(() => { if (!isOpen(modal)) modal.style.display = "none"; }, 200);
+        if (modal.id === "lb-bonus-modal" && shown < 3) {
           clearTimeout(timer);
-          timer = setTimeout(function () { openModal(m); }, shown < 2 ? 60000 : 150000);
+          timer = setTimeout(function () { openModal(modal); }, shown < 2 ? 60000 : 150000);
         }
       }
-      document.querySelectorAll("[data-lb-modal]").forEach(function (m) {
-        m.querySelectorAll("[data-lb-modal-close]").forEach(function (el) {
-          el.addEventListener("click", function () { closeModal(m); });
+
+      document.querySelectorAll("[data-lb-modal]").forEach(function (modal) {
+        modal.querySelectorAll("[data-lb-modal-close]").forEach(function (el) {
+          el.addEventListener("click", function () { closeModal(modal); });
         });
       });
+
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") document.querySelectorAll(".lb-modal").forEach(function (m) { if (isOpen(m)) closeModal(m); });
       });
-      var modal = document.getElementById("lb-bonus-modal");
-      if (modal) {
-        modal.style.display = "none";
-        setTimeout(function () { openModal(modal); }, 5000);
+
+      var auto = document.getElementById("lb-bonus-modal");
+      if (auto) {
+        auto.style.display = "none";
+        setTimeout(function () { openModal(auto); }, 5000);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible" && Date.now() - started > 20000 && shown < 3) {
+            setTimeout(function () { openModal(auto); }, 900);
+          }
+        });
       }
+
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("a[href]");
         if (!a || a.href.indexOf(REF) < 0) return;
         goal(a.closest(".lb-modal") ? "bait_click" : "ref_click");
       }, true);
+
+      // Calculator Logic
+      const range = document.getElementById('depositRange');
+      const depositVal = document.getElementById('depositValue');
+      const totalVal = document.getElementById('totalBonus');
+      
+      if(range) {
+        range.addEventListener('input', function() {
+          const dep = parseInt(this.value);
+          const bonus = dep * 5; // 500% bonus
+          const total = dep + bonus;
+          depositVal.textContent = dep.toLocaleString() + ' ₽';
+          totalVal.textContent = total.toLocaleString() + ' ₽';
+        });
+      }
     })();
   </script>
 </body>
